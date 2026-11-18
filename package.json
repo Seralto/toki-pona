@@ -6,6 +6,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
+    "deploy": "eas build --profile production --platform android --auto-submit",
     "screenshots": "node automation/scripts/generate-screenshots.js"
   },
   "dependencies": {
