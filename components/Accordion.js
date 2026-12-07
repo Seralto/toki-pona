@@ -25,7 +25,11 @@ const Accordion = ({ title, badge, th, children, titleSize, scrollRef }) => {
 
   // Keep an open accordion in sync when its content height changes or is measured late.
   useEffect(() => {
-    if (openRef.current) animHeight.setValue(bodyHeight);
+    if (!openRef.current) return;
+    // setValue stops the running open animation, which also stops the
+    // opacity animation (Animated.parallel stops together) mid-fade.
+    animHeight.setValue(bodyHeight);
+    animOpacity.setValue(1);
   }, [bodyHeight]);
 
   const toggle = () => {
