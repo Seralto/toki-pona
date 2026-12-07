@@ -7,7 +7,8 @@
     "web": "expo start --web",
     "eject": "expo eject",
     "deploy": "eas build --profile production --platform android --auto-submit",
-    "screenshots": "node automation/scripts/generate-screenshots.js"
+    "screenshots": "node automation/scripts/generate-screenshots.js",
+    "update": "eas update --channel production --auto"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

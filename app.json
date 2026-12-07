@@ -2,7 +2,7 @@
   "expo": {
     "name": "Toki Pona",
     "slug": "TokiPona",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
@@ -11,7 +11,8 @@
       "backgroundColor": "#545771"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/3a6ab407-71bb-4c49-a8b5-571735259005"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -26,7 +27,10 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#545771"
       },
-      "package": "com.seralto.tokipona"
+      "package": "com.seralto.tokipona",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
