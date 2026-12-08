@@ -16,7 +16,7 @@
       "supportsTablet": true
     },
     "android": {
-      "versionCode": 29,
+      "versionCode": 30,
       "permissions": [],
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
