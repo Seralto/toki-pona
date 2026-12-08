@@ -23,6 +23,17 @@ function findExamples(content, word) {
     .slice(0, 4);
 }
 
+const NO_MATCH = 3;
+
+// 0: word starts with query, 1: word contains it, 2: a definition word starts with it.
+function searchRank({ word, definition }, q) {
+  const w = word.toLowerCase();
+  if (w.startsWith(q)) return 0;
+  if (w.includes(q)) return 1;
+  const startsWord = definition.toLowerCase().split(/[^\p{L}]+/u).some((token) => token.startsWith(q));
+  return startsWord ? 2 : NO_MATCH;
+}
+
 const Dictionary = ({ pageTexts, dictionary, screenWidth, fontSizeId, theme }) => {
   const th = theme ?? {};
   const fo = fontOffset(fontSizeId);
@@ -59,11 +70,9 @@ const Dictionary = ({ pageTexts, dictionary, screenWidth, fontSizeId, theme }) =
   }));
 
   const q = query.trim().toLowerCase();
-  const filtered = entries.filter((e) => {
-    if (favOnly && !favorites.has(e.word)) return false;
-    if (q && !e.word.toLowerCase().includes(q) && !e.definition.toLowerCase().includes(q)) return false;
-    return true;
-  });
+  const filtered = entries
+    .filter((e) => (!favOnly || favorites.has(e.word)) && (!q || searchRank(e, q) < NO_MATCH))
+    .sort((a, b) => (q ? searchRank(a, q) - searchRank(b, q) : 0));
   const examples = selectedEntry
     ? findExamples(pageTexts.sentences?.content, selectedEntry.word)
     : [];

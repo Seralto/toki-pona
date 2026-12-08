@@ -83,7 +83,7 @@ export default function Home({ dictionary, language, pageTexts, onGoToQuiz, scre
                 </View>
               )}
             </View>
-            {fontsLoaded && <Text style={[styles.glyph, { color: th.accentBg }]}>{word}</Text>}
+            {fontsLoaded && <Text style={[styles.glyph, { color: th.accent }]}>{word}</Text>}
           </View>
         </View>
       )}
