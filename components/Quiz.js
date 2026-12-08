@@ -1,12 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Modal, Pressable } from "react-native";
-import { Audio } from "expo-av";
+import { createAudioPlayer } from "expo-audio";
 import { Ionicons } from "@expo/vector-icons";
 import { INTL_LOCALE } from "../utils/locale";
 import { glyphOf } from "../utils/glyph";
 import { recordPlayedToday } from "../utils/dailyStreak";
 import { SCREENSHOT_MODE, FIXED_QUIZ_WORD, FIXED_QUIZ_OPTIONS } from "../automation/screenshotConfig";
 import { useGlyphFont } from "../utils/typography";
+
+const SOUND_SOURCES = {
+  right: require("../assets/right-answer.wav"),
+  wrong: require("../assets/wrong-answer.wav"),
+};
+const soundPlayers = {};
 
 const NUM_OPTIONS = 4;
 const LABELS = ["A", "B", "C", "D"];
@@ -45,12 +51,9 @@ const Quiz = ({ pageTexts, dictionary, score, language, onChangeScore, screenWid
   const playSound = async (result) => {
     if (muted) return;
     try {
-      const sound = new Audio.Sound();
-      sound.setOnPlaybackStatusUpdate((s) => { if (s.didJustFinish) sound.unloadAsync(); });
-      await sound.loadAsync(result === "right"
-        ? require("../assets/right-answer.wav")
-        : require("../assets/wrong-answer.wav"));
-      await sound.playAsync();
+      const player = (soundPlayers[result] ??= createAudioPlayer(SOUND_SOURCES[result]));
+      player.seekTo(0);
+      player.play();
     } catch (_) {}
   };
 
