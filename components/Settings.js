@@ -195,23 +195,13 @@ const Settings = ({
           <View style={[styles.rowDivider, { backgroundColor: t.surfaceBorder }]} />
           <TouchableOpacity style={styles.aboutRow} onPress={() => Linking.openURL(`mailto:${FEEDBACK_EMAIL}`)} activeOpacity={0.7}>
             <Text style={[styles.aboutLabel, { fontSize: 15 + fo, color: t.textMuted }]}>{s.feedback ?? "Feedback"}</Text>
-            <Text style={[styles.aboutValue, styles.aboutLink, { fontSize: 15 + fo, color: t.link }]}>{FEEDBACK_EMAIL}</Text>
+            <Text style={[styles.aboutValue, { fontSize: 15 + fo, color: t.link }]}>{FEEDBACK_EMAIL}</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Toki Pona info */}
-        <Accordion title={tp.title ?? "O que é Toki Pona?"} th={t} titleSize={15 + fo} scrollRef={scrollRef}>
-          <View style={styles.accordionBody}>
-            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.content}</Text>
-            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.official}</Text>
-            <Text style={[styles.accordionLink, { fontSize: 14 + fo, color: t.link }]} onPress={() => Linking.openURL(tp.siteUrl)}>
-              {tp.site}
-            </Text>
-          </View>
-        </Accordion>
-
-        {/* About */}
-        <Accordion title={pageTexts?.pages?.aboutMe ?? "Sobre Mim"} th={t} titleSize={15 + fo} scrollRef={scrollRef}>
+        {/* About me */}
+        <SectionLabel label={pageTexts?.pages?.aboutMe ?? "Sobre Mim"} t={t} fo={fo} />
+        <View style={[styles.extraCard, { backgroundColor: t.surface, borderColor: t.surfaceBorder }]}>
           <View style={styles.accordionBody}>
             <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{ab.content}</Text>
             <View style={styles.linksRow}>
@@ -230,6 +220,17 @@ const Settings = ({
               <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{ab.myApps}</Text>
               <Image source={require("../assets/play-store-icon.png")} style={styles.playStoreIcon} />
             </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Toki Pona info */}
+        <Accordion title={tp.title ?? "O que é Toki Pona?"} th={t} titleSize={15 + fo} scrollRef={scrollRef}>
+          <View style={styles.accordionBody}>
+            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.content}</Text>
+            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.official}</Text>
+            <Text style={[styles.accordionLink, { fontSize: 14 + fo, color: t.link }]} onPress={() => Linking.openURL(tp.siteUrl)}>
+              {tp.site}
+            </Text>
           </View>
         </Accordion>
 
@@ -259,7 +260,6 @@ const styles = StyleSheet.create({
   aboutRow:      { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 16, paddingHorizontal: 16 },
   aboutLabel:    { fontSize: 15 },
   aboutValue:    { fontSize: 15, fontWeight: "600" },
-  aboutLink:     { textDecorationLine: "underline" },
   accordionBody: { paddingHorizontal: 16, paddingVertical: 14, gap: 8 },
   accordionText: { fontSize: 14, lineHeight: 21 },
   accordionLink: { fontSize: 14, fontWeight: "600" },

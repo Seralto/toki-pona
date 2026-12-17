@@ -76,7 +76,7 @@
     "reset": "Resetar",
     "sectionAbout": "Sobre",
     "appVersion": "Versão do aplicativo",
-    "feedback": "Feedback"
+    "feedback": "Contato"
   },
   "grammar": {
     "title": "Gramática",
@@ -353,7 +353,7 @@
     "site": "sergiotoledo.com.br",
     "siteUrl": "https://sergiotoledo.com.br",
     "email": "contato@sergiotoledo.com.br",
-    "content": "Olá! Meu nome é Sérgio Toledo, sou Engenheiro de Software e apaixonado por programação. \n\nEste app gratuito foi desenvolvido para te auxiliar no aprendizado da lingua Toki Pona.",
+    "content": "Olá! Meu nome é Sérgio Toledo, sou Engenheiro de Software e apaixonado por programação. \n\nEste app gratuito foi desenvolvido para te auxiliar no aprendizado da lingua Toki Pona.\n\nSe tiver uma sugestão ou encontrar algum problema, escreva para o contato aqui em cima. Vou gostar de ouvir você!\n",
     "playStoreUrl": "https://play.google.com/store/apps/developer?id=S%C3%A9rgio+Toledo",
     "myApps": "Conheça meus aplicativos"
   },
