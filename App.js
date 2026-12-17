@@ -208,7 +208,7 @@ class App extends Component {
     return this.isPageLoading() ? (
       <View style={styles.splash}>
         <Image
-          source={require("./assets/splash.png")}
+          source={require("./assets/icon.png")}
           style={styles.splashImage}
         />
       </View>
@@ -388,11 +388,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#545771",
+    backgroundColor: "#4e4d68",
   },
   splashImage: {
-    width: "100%",
-    height: "100%",
+    width: 288,
+    height: 288,
     resizeMode: "contain",
   },
 });
