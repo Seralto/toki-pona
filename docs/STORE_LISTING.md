@@ -87,6 +87,23 @@ Es una lengua minimalista, con solo 14 fonemas y 120 palabras (también existen 
 
 Se centra en conceptos sencillos y relativamente universales. Inspirada en la filosofía taoísta, Toki Pona no pretende ser una lengua auxiliar, sino un "yoga para la mente": expresar el máximo significado con la mínima complejidad.
 
+## Release notes 2.1.6
+
+### en-US
+
+- "About me" is now always visible in Settings.
+- New contact message: send me suggestions or report problems.
+
+### es-ES
+
+- "Sobre mí" ahora está siempre visible en Configuraciones.
+- Nuevo mensaje de contacto: envíame sugerencias o informa de problemas.
+
+### pt-BR
+
+- "Sobre mim" agora fica sempre visível em Configurações.
+- Nova mensagem de contato: envie sugestões ou avise sobre problemas.
+
 ## Release notes 2.1.5
 
 ### en-US
