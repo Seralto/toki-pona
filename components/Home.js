@@ -11,6 +11,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { INTL_LOCALE } from "../utils/locale";
 import { STREAK_KEY, DAY_KEY, localDayNumber } from "../utils/dailyStreak";
 import { fontOffset, useGlyphFont } from "../utils/typography";
+import TipBanner from "./TipBanner";
 
 const SCORE_KEY  = "@TokiPona:score";
 
@@ -27,7 +28,7 @@ function getWordOfTheDay(dictionary) {
   return words[localDayNumber() % words.length];
 }
 
-export default function Home({ dictionary, language, pageTexts, onGoToQuiz, screenWidth, fontSizeId, theme }) {
+export default function Home({ dictionary, language, pageTexts, onGoToQuiz, onSupport, screenWidth, fontSizeId, theme }) {
   const [score, setScore]   = useState(null);
   const [streak, setStreak] = useState(0);
   const fontsLoaded = useGlyphFont();
@@ -108,6 +109,7 @@ export default function Home({ dictionary, language, pageTexts, onGoToQuiz, scre
         </View>
       </TouchableOpacity>
 
+      <TipBanner s={pageTexts?.settings ?? {}} t={th} fo={fo} onSupport={onSupport} />
     </ScrollView>
   );
 }

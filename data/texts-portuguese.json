@@ -76,7 +76,19 @@
     "reset": "Resetar",
     "sectionAbout": "Sobre",
     "appVersion": "Versão do aplicativo",
-    "feedback": "Contato"
+    "feedback": "Contato",
+    "sectionSupport": "Apoie o app",
+    "supportText": "Este app é gratuito e não tem anúncios. Se ele te ajuda, que tal me pagar um café para ajudar a mantê-lo?",
+    "tipSmall": "Um café",
+    "tipMedium": "Um lanche",
+    "tipLarge": "Um almoço",
+    "tipThanksTitle": "Obrigado!",
+    "tipThanksMessage": "Seu apoio ajuda a manter o app gratuito e sem anúncios.",
+    "tipErrorTitle": "Erro",
+    "tipErrorMessage": "Não foi possível concluir a compra.",
+    "tipBannerText": "Este app é gratuito e não tem anúncios. Que tal me pagar um café?",
+    "tipBannerAction": "Apoiar",
+    "tipBannerDismiss": "Agora não"
   },
   "grammar": {
     "title": "Gramática",

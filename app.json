@@ -2,7 +2,7 @@
   "expo": {
     "name": "Toki Pona",
     "slug": "TokiPona",
-    "version": "2.1.6",
+    "version": "2.1.7",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "updates": {
@@ -16,7 +16,7 @@
       "supportsTablet": true
     },
     "android": {
-      "versionCode": 33,
+      "versionCode": 34,
       "permissions": [],
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
@@ -39,6 +39,7 @@
       "expo-font",
       "expo-localization",
       "expo-audio",
+      "expo-iap",
       "expo-asset",
       [
         "expo-splash-screen",

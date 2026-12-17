@@ -1,14 +1,16 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { View, ScrollView, Text, TouchableOpacity, StyleSheet, Share, Alert, Linking, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import Accordion from "./Accordion";
+import TipJar from "./TipJar";
 import { fontOffset } from "../utils/typography";
 
 const APP_VERSION = Constants.expoConfig?.version ?? "—";
 const FEEDBACK_EMAIL = "contato@sergiotoledo.com.br";
 
 const APP_URL = "https://play.google.com/store/apps/details?id=com.seralto.tokipona";
+const TIPS_HIGHLIGHT_MS = 2500;
 const WEB_URL = "https://learn-toki-pona.vercel.app/";
 
 const LANGUAGES = [
@@ -42,13 +44,29 @@ const Settings = ({
   onChangeTheme,
   onChangeFontSize,
   onResetScore,
+  focusTips,
+  onFocusHandled,
 }) => {
   const t = theme ?? {};
   const fo = fontOffset(currentFontSize);
   const scrollRef = useRef(null);
+  const [tipsLayout, setTipsLayout] = useState(null);
+  const [tipsHighlight, setTipsHighlight] = useState(false);
   const s = pageTexts?.settings ?? {};
   const tp = pageTexts?.tokiPona ?? {};
   const ab = pageTexts?.aboutMe ?? {};
+
+  // Scroll to the support section and highlight it briefly when opened from the home banner.
+  useEffect(() => {
+    if (!focusTips || !tipsLayout || tipsLayout.height === 0) return;
+    scrollRef.current?.scrollTo({ y: Math.max(tipsLayout.y - 8, 0), animated: true });
+    setTipsHighlight(true);
+    const timer = setTimeout(() => {
+      setTipsHighlight(false);
+      onFocusHandled?.();
+    }, TIPS_HIGHLIGHT_MS);
+    return () => clearTimeout(timer);
+  }, [focusTips, tipsLayout]);
 
   const handleShare = async () => {
     try {
@@ -183,6 +201,11 @@ const Settings = ({
               <Text style={[styles.shareSubtitle, { fontSize: 13 + fo, color: t.textMuted }]}>{s.resetSubtitle ?? "Delete all quiz points on this device"}</Text>
             </View>
           </TouchableOpacity>
+        </View>
+
+        {/* Support */}
+        <View onLayout={(e) => setTipsLayout(e.nativeEvent.layout)}>
+          <TipJar s={s} t={t} fo={fo} highlight={tipsHighlight} />
         </View>
 
         {/* About */}

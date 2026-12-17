@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import themes from "./themes";
+import { registerAppOpen } from "./utils/tips";
 
 import Home from "./components/Home";
 import Translator from "./components/Translator";
@@ -61,10 +62,12 @@ class App extends Component {
       screenWidth: Dimensions.get("window").width,
       themeId: DEFAULT_THEME,
       fontSizeId: "normal",
+      settingsFocus: null,
     };
   }
 
   componentDidMount() {
+    registerAppOpen();
     const init = () => {
       this.getDefaultLanguage();
       this.getDictionary();
@@ -132,7 +135,11 @@ class App extends Component {
   }
 
   changePage(page) {
-    this.setState({ page: page });
+    this.setState({ page: page, settingsFocus: null });
+  }
+
+  openSupport() {
+    this.setState({ page: "settings", settingsFocus: "tips" });
   }
 
   clearTranslation() {
@@ -254,6 +261,7 @@ class App extends Component {
               fontSizeId={this.state.fontSizeId}
               theme={theme}
               onGoToQuiz={() => this.changePage("quiz")}
+              onSupport={() => this.openSupport()}
             />
           )}
 
@@ -324,6 +332,8 @@ class App extends Component {
               onChangeTheme={(themeId) => this.changeTheme(themeId)}
               onChangeFontSize={(id) => this.changeFontSize(id)}
               onResetScore={() => this.resetScore()}
+              focusTips={this.state.settingsFocus === "tips"}
+              onFocusHandled={() => this.setState({ settingsFocus: null })}
             />
           )}
         </View>

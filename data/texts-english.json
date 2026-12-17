@@ -76,7 +76,19 @@
     "reset": "Reset",
     "sectionAbout": "About",
     "appVersion": "App version",
-    "feedback": "Contact"
+    "feedback": "Contact",
+    "sectionSupport": "Support the app",
+    "supportText": "This app is free and has no ads. If it helps you, how about buying me a coffee to help keep it going?",
+    "tipSmall": "A coffee",
+    "tipMedium": "A snack",
+    "tipLarge": "A lunch",
+    "tipThanksTitle": "Thank you!",
+    "tipThanksMessage": "Your support helps keep the app free and ad-free.",
+    "tipErrorTitle": "Error",
+    "tipErrorMessage": "Could not complete the purchase.",
+    "tipBannerText": "This app is free and has no ads. How about buying me a coffee?",
+    "tipBannerAction": "Support",
+    "tipBannerDismiss": "Not now"
   },
   "grammar": {
     "title": "Grammar",
