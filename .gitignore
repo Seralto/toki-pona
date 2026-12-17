@@ -13,6 +13,5 @@ web-build/
 .DS_Store
 
 # Generated screenshots (Play Store assets — not versioned)
-automation/screenshots/playstore/
 
 workspace*

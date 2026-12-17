@@ -35,7 +35,6 @@ themes.js           — color tokens for all themes
 components/         — one file per screen
 data/               — dictionaries and texts in PT, EN, ES (JSON)
 assets/fonts/       — linja-pona (sitelen pona), registered as "sitelen-pona"
-automation/         — screenshot generation (see automation/README.md)
 ```
 
 ---
@@ -96,19 +95,3 @@ eas build --profile production --platform android --auto-submit
 
 Promoting from Internal Testing → Production is done directly in Play Console with no rebuild — the exact AAB that was tested goes to production.
 
----
-
-## Automated screenshots (Play Store)
-
-Requires Maestro installed and an emulator running. See `automation/README.md` for full instructions.
-
-```bash
-# Terminal 1 — dev server with fixed/deterministic data
-EXPO_PUBLIC_SCREENSHOT_MODE=true npx expo start --android
-
-# Terminal 2 — generate 21 images (3 locales × 7 screens)
-npm run screenshots
-# → automation/screenshots/playstore/{pt-BR,en-US,es-ES}/
-```
-
-> `automation/screenshots/playstore/` is listed in `.gitignore`.

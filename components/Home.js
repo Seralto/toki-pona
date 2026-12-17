@@ -10,7 +10,6 @@ import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { INTL_LOCALE } from "../utils/locale";
 import { STREAK_KEY, DAY_KEY, localDayNumber } from "../utils/dailyStreak";
-import { SCREENSHOT_MODE, FIXED_WORD, FIXED_SCORE, FIXED_STREAK } from "../automation/screenshotConfig";
 import { fontOffset, useGlyphFont } from "../utils/typography";
 
 const SCORE_KEY  = "@TokiPona:score";
@@ -34,11 +33,6 @@ export default function Home({ dictionary, language, pageTexts, onGoToQuiz, scre
   const fontsLoaded = useGlyphFont();
 
   useEffect(() => {
-    if (SCREENSHOT_MODE) {
-      setScore(FIXED_SCORE);
-      setStreak(FIXED_STREAK);
-      return;
-    }
     AsyncStorage.getItem(SCORE_KEY).then((v)  => setScore(v ? parseInt(v, 10) : 0));
     AsyncStorage.multiGet([STREAK_KEY, DAY_KEY]).then(([[, streakValue], [, dayValue]]) => {
       const lastDay = parseInt(dayValue, 10);
@@ -51,7 +45,7 @@ export default function Home({ dictionary, language, pageTexts, onGoToQuiz, scre
   const t = pageTexts?.home ?? {};
   const wordClasses = t.wordClasses ?? {};
 
-  const word         = SCREENSHOT_MODE ? FIXED_WORD : (dictionary ? getWordOfTheDay(dictionary) : null);
+  const word         = dictionary ? getWordOfTheDay(dictionary) : null;
   const definition   = word ? dictionary[word] : null;
   const wordClassKey = word ? (WORD_CLASS_KEYS[word] ?? null) : null;
   const wordClass    = wordClassKey ? (wordClasses[wordClassKey] ?? wordClassKey) : null;

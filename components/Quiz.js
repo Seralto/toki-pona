@@ -5,7 +5,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { INTL_LOCALE } from "../utils/locale";
 import { glyphOf } from "../utils/glyph";
 import { recordPlayedToday } from "../utils/dailyStreak";
-import { SCREENSHOT_MODE, FIXED_QUIZ_WORD, FIXED_QUIZ_OPTIONS } from "../automation/screenshotConfig";
 import { useGlyphFont } from "../utils/typography";
 
 const SOUND_SOURCES = {
@@ -66,14 +65,6 @@ const Quiz = ({ pageTexts, dictionary, score, language, onChangeScore, screenWid
   const shuffle = (arr) => [...arr].sort(() => 0.5 - Math.random());
 
   const newWordsSet = (currentMode = mode) => {
-    if (SCREENSHOT_MODE) {
-      // Fixed, deterministic question — always "word → translation" mode.
-      setRandomWord(FIXED_QUIZ_WORD);
-      setOptions(FIXED_QUIZ_OPTIONS);
-      setGlyphMode(null);
-      setReversed(false);
-      return;
-    }
 
     const word = getRandomWord();
     setRandomWord(word);
@@ -117,7 +108,7 @@ const Quiz = ({ pageTexts, dictionary, score, language, onChangeScore, screenWid
     setOptionsDisabled(true);
     setUserAnswer(answer);
     setRevealed(true);
-    if (!SCREENSHOT_MODE) recordPlayedToday();
+    recordPlayedToday();
 
     if (answer === randomWord) {
       playSound("right");

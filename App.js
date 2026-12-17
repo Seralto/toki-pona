@@ -4,7 +4,6 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import themes from "./themes";
-import { SCREENSHOT_MODE, FIXED_SCORE } from "./automation/screenshotConfig";
 
 import Home from "./components/Home";
 import Translator from "./components/Translator";
@@ -73,8 +72,7 @@ class App extends Component {
       this.getTheme();
       this.getFontSizeId();
     };
-    // Remove artificial delay in screenshot mode for faster, reliable captures.
-    SCREENSHOT_MODE ? init() : setTimeout(init, 500);
+    setTimeout(init, 500);
   }
 
   getDefaultLanguage() {
@@ -88,10 +86,6 @@ class App extends Component {
   }
 
   getScore() {
-    if (SCREENSHOT_MODE) {
-      this.setState({ score: FIXED_SCORE, isLoading: false });
-      return;
-    }
     AsyncStorage.getItem("@TokiPona:score").then((totalScore) => {
       const parsed = parseInt(totalScore, 10);
       this.setState({ score: Number.isNaN(parsed) ? 0 : parsed, isLoading: false });
