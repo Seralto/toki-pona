@@ -6,7 +6,7 @@ import Accordion from "./Accordion";
 import TipJar from "./TipJar";
 import SectionLabel from "./SectionLabel";
 import { useThemedDialog } from "./ThemedDialog";
-import { fontOffset } from "../utils/typography";
+import { fontOffset, lineHeightFor } from "../utils/typography";
 
 const APP_VERSION = Constants.expoConfig?.version ?? "—";
 const FEEDBACK_EMAIL = "contato@sergiotoledo.com.br";
@@ -225,7 +225,7 @@ const Settings = ({
         <SectionLabel label={pageTexts?.pages?.aboutMe ?? "Sobre Mim"} t={t} fo={fo} />
         <View style={[styles.extraCard, { backgroundColor: t.surface, borderColor: t.surfaceBorder }]}>
           <View style={styles.accordionBody}>
-            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{ab.content}</Text>
+            <Text style={[styles.accordionText, { fontSize: 14 + fo, lineHeight: lineHeightFor(14 + fo, 21), color: t.textMuted }]}>{ab.content}</Text>
             <View style={styles.linksRow}>
               {[
                 { url: ab.linkedinUrl, icon: "logo-linkedin" },
@@ -239,7 +239,7 @@ const Settings = ({
             </View>
             <Text style={[styles.accordionLink, { fontSize: 14 + fo, color: t.link }]} onPress={() => Linking.openURL(ab.siteUrl)}>{ab.site}</Text>
             <TouchableOpacity onPress={() => Linking.openURL(ab.playStoreUrl)} style={styles.playStoreBtn}>
-              <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{ab.myApps}</Text>
+              <Text style={[styles.accordionText, { fontSize: 14 + fo, lineHeight: lineHeightFor(14 + fo, 21), color: t.textMuted }]}>{ab.myApps}</Text>
               <Image source={require("../assets/play-store-icon.png")} style={styles.playStoreIcon} />
             </TouchableOpacity>
           </View>
@@ -248,8 +248,8 @@ const Settings = ({
         {/* Toki Pona info */}
         <Accordion title={tp.title ?? "O que é Toki Pona?"} th={t} titleSize={15 + fo} scrollRef={scrollRef}>
           <View style={styles.accordionBody}>
-            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.content}</Text>
-            <Text style={[styles.accordionText, { fontSize: 14 + fo, color: t.textMuted }]}>{tp.official}</Text>
+            <Text style={[styles.accordionText, { fontSize: 14 + fo, lineHeight: lineHeightFor(14 + fo, 21), color: t.textMuted }]}>{tp.content}</Text>
+            <Text style={[styles.accordionText, { fontSize: 14 + fo, lineHeight: lineHeightFor(14 + fo, 21), color: t.textMuted }]}>{tp.official}</Text>
             <Text style={[styles.accordionLink, { fontSize: 14 + fo, color: t.link }]} onPress={() => Linking.openURL(tp.siteUrl)}>
               {tp.site}
             </Text>
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
   aboutLabel:    { fontSize: 15 },
   aboutValue:    { fontSize: 15, fontWeight: "600" },
   accordionBody: { paddingHorizontal: 16, paddingVertical: 14, gap: 8 },
-  accordionText: { fontSize: 14, lineHeight: 21 },
+  accordionText: { fontSize: 14 },
   accordionLink: { fontSize: 14, fontWeight: "600" },
   linksRow:      { flexDirection: "row", gap: 16, flexWrap: "wrap" },
   playStoreBtn:  { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 },

@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { View, ScrollView, Text, StyleSheet } from "react-native";
 import Accordion, { accordionShared } from "./Accordion";
-import { fontOffset, bodyFontSize } from "../utils/typography";
+import { fontOffset, bodyFontSize, lineHeightFor } from "../utils/typography";
 
 /** One example line: "toki pona phrase = Translation" */
 function ExampleLine({ line, fontSize, th }) {
@@ -50,7 +50,7 @@ function SectionContent({ text, fontSize, th }) {
                     <ExampleLine line={line} fontSize={fontSize} th={th} />
                   </View>
                 ) : (
-                  <Text key={li} style={[styles.contentText, { fontSize, color: th.text }]}>{line}</Text>
+                  <Text key={li} style={[{ fontSize, lineHeight: lineHeightFor(fontSize, 22), color: th.text }]}>{line}</Text>
                 )
               )}
             </View>
@@ -59,7 +59,7 @@ function SectionContent({ text, fontSize, th }) {
 
         // Pure text paragraph — highlight (parenthesised) spans
         return (
-          <Text key={pi} style={[styles.contentText, { fontSize, color: th.text }]}>
+          <Text key={pi} style={[{ fontSize, lineHeight: lineHeightFor(fontSize, 22), color: th.text }]}>
             {lines.join(" ").split(/(\([^)]+\))/).map((part, i) =>
               /^\([^)]+\)$/.test(part) ? (
                 <Text key={i} style={[styles.highlight, { color: th.accent }]}>{part}</Text>
@@ -100,7 +100,6 @@ const styles = StyleSheet.create({
   grammar:         { flex: 1, paddingHorizontal: 20 },
   title:           { fontSize: 26, fontWeight: "bold", marginBottom: 16, marginTop: 8 },
   sectionContent:  { paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
-  contentText:     { lineHeight: 22 },
   mixedParagraph:  { gap: 8 },
   exampleCard:     { borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10, gap: 10 },
   exampleRow:      { gap: 2 },

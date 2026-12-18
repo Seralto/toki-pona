@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { glyphOf } from "../utils/glyph";
-import { fontOffset, bodyFontSize } from "../utils/typography";
+import { fontOffset, bodyFontSize, lineHeightFor } from "../utils/typography";
 
 const Translation = ({ word, text, screenWidth, fontSizeId, fontsLoaded, theme }) => {
   const fo = fontOffset(fontSizeId);
@@ -20,7 +20,7 @@ const Translation = ({ word, text, screenWidth, fontSizeId, fontsLoaded, theme }
       {/* Word + definition */}
       <View style={styles.textBlock}>
         <Text style={[styles.word, { fontSize, color: th.accent }]}>{word}</Text>
-        <Text style={[styles.translation, { fontSize: fontSize - 1, color: th.textMuted }]}>{text}</Text>
+        <Text style={{ fontSize: fontSize - 1, lineHeight: lineHeightFor(fontSize - 1, 20), color: th.textMuted }}>{text}</Text>
       </View>
     </View>
   );
@@ -41,7 +41,6 @@ const styles = StyleSheet.create({
   glyph:      { fontFamily: "sitelen-pona", fontSize: 36, width: 44, textAlign: "center", color: "#fff" },
   textBlock:  { flex: 1 },
   word:       { fontWeight: "600", marginBottom: 3 },
-  translation:{ lineHeight: 20 },
 });
 
 export default Translation;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { lineHeightFor } from "../utils/typography";
 import { shouldShowTipPrompt, markTipPromptShown, snoozeTipPrompt, hideTipPromptThisSession } from "../utils/tips";
 
 const TipBanner = ({ s, t, fo, onSupport }) => {
@@ -32,7 +33,7 @@ const TipBanner = ({ s, t, fo, onSupport }) => {
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.accentBorder }]}>
       <View style={styles.textRow}>
         <Ionicons name="cafe" size={26 + fo} color={t.link} />
-        <Text style={[styles.text, { fontSize: 14 + fo, color: t.textMuted }]}>
+        <Text style={[styles.text, { fontSize: 14 + fo, lineHeight: lineHeightFor(14 + fo, 21), color: t.textMuted }]}>
           {s.tipBannerText ?? "This app is free and has no ads. How about buying me a coffee?"}
         </Text>
       </View>
@@ -51,7 +52,7 @@ const TipBanner = ({ s, t, fo, onSupport }) => {
 const styles = StyleSheet.create({
   card: { borderRadius: 16, borderWidth: 1.5, padding: 16, gap: 14, marginTop: 16 },
   textRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  text: { flex: 1, fontSize: 14, lineHeight: 21 },
+  text: { flex: 1, fontSize: 14 },
   actions: { flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 },
   dismissBtn: { paddingVertical: 10, paddingHorizontal: 14 },
   dismissText: { fontSize: 14, fontWeight: "500" },

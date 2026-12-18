@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import SearchBar from "./SearchBar";
 import { glyphOf } from "../utils/glyph";
-import { fontOffset, bodyFontSize, useGlyphFont } from "../utils/typography";
+import { fontOffset, bodyFontSize, lineHeightFor, useGlyphFont } from "../utils/typography";
 
 const FAV_KEY = "tokipona:favorites";
 
@@ -136,7 +136,7 @@ const Dictionary = ({ pageTexts, dictionary, screenWidth, fontSizeId, theme }) =
                     <Text style={[styles.glyph, { color: th.accent }]}>{entry.glyph}</Text>
                     <View style={styles.textBlock}>
                       <Text style={[styles.word, { fontSize, color: th.accent }]}>{entry.word}</Text>
-                      <Text style={[styles.definition, { fontSize: fontSize - 2, color: th.textMuted }]} numberOfLines={2}>
+                      <Text style={[styles.definition, { fontSize: fontSize - 2, lineHeight: lineHeightFor(fontSize - 2, 18), color: th.textMuted }]} numberOfLines={2}>
                         {entry.definition}
                       </Text>
                     </View>
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   entryContent:   { flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
   textBlock:      { flex: 1 },
   word:           { fontWeight: "600", marginBottom: 2 },
-  definition:     { lineHeight: 18 },
+  definition:     {},
   starBtn:        { padding: 4 },
   empty:          { textAlign: "center", marginTop: 40 },
   modalRoot:      { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.5)" },
