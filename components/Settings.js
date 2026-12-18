@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, ScrollView, Text, TouchableOpacity, StyleSheet, Share, Alert, Linking, Image } from "react-native";
+import { View, ScrollView, Text, TouchableOpacity, StyleSheet, Share, Linking, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import Accordion from "./Accordion";
 import TipJar from "./TipJar";
+import { useThemedDialog } from "./ThemedDialog";
 import { fontOffset } from "../utils/typography";
 
 const APP_VERSION = Constants.expoConfig?.version ?? "—";
@@ -49,6 +50,7 @@ const Settings = ({
 }) => {
   const t = theme ?? {};
   const fo = fontOffset(currentFontSize);
+  const [dialogEl, showDialog] = useThemedDialog(t, fo);
   const scrollRef = useRef(null);
   const [tipsLayout, setTipsLayout] = useState(null);
   const [tipsHighlight, setTipsHighlight] = useState(false);
@@ -81,7 +83,7 @@ const Settings = ({
   };
 
   const handleResetScore = () => {
-    Alert.alert(
+    showDialog(
       s.resetScore ?? "Reset Score",
       s.resetConfirm ?? "Delete all quiz points on this device?",
       [
@@ -259,6 +261,7 @@ const Settings = ({
 
         <View style={{ height: 48 }} />
       </ScrollView>
+      {dialogEl}
     </View>
   );
 };

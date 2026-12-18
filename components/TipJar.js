@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
-import { View, Text, TouchableOpacity, Alert, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useIAP, isUserCancelledError } from "expo-iap";
 import { TIP_SKUS, IAP_AVAILABLE, markTipDone } from "../utils/tips";
+import { useThemedDialog } from "./ThemedDialog";
 
 const TIP_META = {
   tip_small:  { icon: "cafe",       labelKey: "tipSmall",  fallback: "A coffee" },
@@ -36,15 +37,16 @@ const TipJarView = ({ s, t, fo, tips, onTip, highlight }) => (
 );
 
 const TipJarAndroid = ({ s, t, fo, highlight }) => {
+  const [dialogEl, showDialog] = useThemedDialog(t, fo);
   const { connected, products, fetchProducts, requestPurchase, finishTransaction } = useIAP({
     onPurchaseSuccess: async (purchase) => {
       await finishTransaction({ purchase, isConsumable: true });
       markTipDone();
-      Alert.alert(s.tipThanksTitle ?? "Thank you!", s.tipThanksMessage ?? "Your support keeps the app free.");
+      showDialog(s.tipThanksTitle ?? "Thank you!", s.tipThanksMessage ?? "Your support keeps the app free.");
     },
     onPurchaseError: (error) => {
       if (isUserCancelledError(error)) return;
-      Alert.alert(s.tipErrorTitle ?? "Error", s.tipErrorMessage ?? "Could not complete the purchase.");
+      showDialog(s.tipErrorTitle ?? "Error", s.tipErrorMessage ?? "Could not complete the purchase.");
     },
   });
 
@@ -58,7 +60,12 @@ const TipJarAndroid = ({ s, t, fo, highlight }) => {
   const handleTip = (sku) =>
     requestPurchase({ request: { google: { skus: [sku] } }, type: "in-app" }).catch(() => {});
 
-  return <TipJarView s={s} t={t} fo={fo} tips={tips} onTip={handleTip} highlight={highlight} />;
+  return (
+    <>
+      <TipJarView s={s} t={t} fo={fo} tips={tips} onTip={handleTip} highlight={highlight} />
+      {dialogEl}
+    </>
+  );
 };
 
 // Layout preview for local development only (no native module, no Play products).
@@ -68,9 +75,19 @@ const DEV_PREVIEW_TIPS = [
   { id: "tip_large", displayPrice: "R$ 19,99" },
 ];
 
-const TipJarDevPreview = (props) => (
-  <TipJarView {...props} tips={DEV_PREVIEW_TIPS} onTip={() => Alert.alert("Dev preview", "Purchases only work in a Play Store build.")} />
-);
+const TipJarDevPreview = (props) => {
+  const [dialogEl, showDialog] = useThemedDialog(props.t, props.fo);
+  return (
+    <>
+      <TipJarView
+        {...props}
+        tips={DEV_PREVIEW_TIPS}
+        onTip={() => showDialog(props.s.tipThanksTitle ?? "Thank you!", props.s.tipThanksMessage ?? "Dev preview: purchases only work in a Play Store build.")}
+      />
+      {dialogEl}
+    </>
+  );
+};
 
 const TipJar = (props) => {
   if (IAP_AVAILABLE) return <TipJarAndroid {...props} />;
