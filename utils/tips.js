@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { requireOptionalNativeModule } from "expo";
 import { initConnection, fetchProducts } from "expo-iap";
+import { MS_PER_DAY } from "./dailyStreak";
 
 // Consumable in-app products, created in Play Console (Monetize → In-app products).
 export const TIP_SKUS = ["tip_small", "tip_medium", "tip_large"];
@@ -17,9 +18,9 @@ const DONE_KEY = "@TokiPona:tipDone";
 const MIN_OPENS = 5;
 const OPENS_BETWEEN_PROMPTS = 15;
 const SNOOZE_DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 let openRegistered = null;
+let opensCount = 0;
 let shownThisSession = false;
 let dismissedThisSession = false;
 let availability = null;
@@ -28,8 +29,8 @@ const readInt = async (key) => parseInt(await AsyncStorage.getItem(key), 10);
 
 export const registerAppOpen = () => {
   openRegistered ??= (async () => {
-    const opens = (await readInt(OPENS_KEY)) || 0;
-    await AsyncStorage.setItem(OPENS_KEY, String(opens + 1));
+    opensCount = ((await readInt(OPENS_KEY)) || 0) + 1;
+    await AsyncStorage.setItem(OPENS_KEY, String(opensCount));
   })();
   return openRegistered;
 };
@@ -52,31 +53,33 @@ const checkTipsAvailable = () => {
 export const shouldShowTipPrompt = async () => {
   await registerAppOpen();
   if (dismissedThisSession) return false;
-  if (await AsyncStorage.getItem(DONE_KEY)) return false;
-  if (!(await checkTipsAvailable())) return false;
   if (shownThisSession) return true;
+
+  const [done, lastShownRaw, snoozeRaw] = await AsyncStorage.multiGet([DONE_KEY, LAST_SHOWN_KEY, SNOOZE_KEY]).then(
+    (pairs) => pairs.map(([, value]) => value)
+  );
+  if (done) return false;
+
   // In development, ignore the pacing rules so the banner can be reviewed.
-  if (__DEV__) return true;
+  if (!__DEV__) {
+    const lastShown = parseInt(lastShownRaw, 10);
+    if (opensCount < MIN_OPENS) return false;
+    if (Date.now() < (parseInt(snoozeRaw, 10) || 0)) return false;
+    if (!Number.isNaN(lastShown) && opensCount - lastShown < OPENS_BETWEEN_PROMPTS) return false;
+  }
 
-  const opens = (await readInt(OPENS_KEY)) || 0;
-  const lastShown = await readInt(LAST_SHOWN_KEY);
-  const snoozeUntil = (await readInt(SNOOZE_KEY)) || 0;
-
-  if (opens < MIN_OPENS) return false;
-  if (Date.now() < snoozeUntil) return false;
-  if (!Number.isNaN(lastShown) && opens - lastShown < OPENS_BETWEEN_PROMPTS) return false;
-  return true;
+  // Last, because it opens a Play Billing connection.
+  return checkTipsAvailable();
 };
 
 export const markTipPromptShown = async () => {
   shownThisSession = true;
-  const opens = (await readInt(OPENS_KEY)) || 0;
-  await AsyncStorage.setItem(LAST_SHOWN_KEY, String(opens));
+  await AsyncStorage.setItem(LAST_SHOWN_KEY, String(opensCount));
 };
 
 export const snoozeTipPrompt = async () => {
-  dismissedThisSession = true;
-  await AsyncStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_DAYS * DAY_MS));
+  hideTipPromptThisSession();
+  await AsyncStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_DAYS * MS_PER_DAY));
 };
 
 // The user went to the support section: stop asking this session, keep the normal pacing.
@@ -85,6 +88,6 @@ export const hideTipPromptThisSession = () => {
 };
 
 export const markTipDone = async () => {
-  dismissedThisSession = true;
+  hideTipPromptThisSession();
   await AsyncStorage.setItem(DONE_KEY, "1");
 };

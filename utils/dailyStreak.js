@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export const STREAK_KEY = "@TokiPona:streak";
 export const DAY_KEY = "@TokiPona:lastPlayedDay";
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
+export const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 // Days since epoch in the device's local timezone, so days roll over at local midnight.
 export const localDayNumber = (date = new Date()) =>

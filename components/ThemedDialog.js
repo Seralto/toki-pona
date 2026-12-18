@@ -60,7 +60,7 @@ export const useThemedDialog = (t, fo = 0) => {
     (title, message, buttons = [{ text: "OK" }]) => setDialog({ title, message, buttons }),
     []
   );
-  return [<ThemedDialog dialog={dialog} onClose={close} t={t} fo={fo} />, show];
+  return [dialog ? <ThemedDialog dialog={dialog} onClose={close} t={t} fo={fo} /> : null, show];
 };
 
 const styles = StyleSheet.create({

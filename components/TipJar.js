@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useIAP, isUserCancelledError } from "expo-iap";
 import { TIP_SKUS, IAP_AVAILABLE, markTipDone } from "../utils/tips";
-import { useThemedDialog } from "./ThemedDialog";
+import SectionLabel from "./SectionLabel";
 
 const TIP_META = {
   tip_small:  { icon: "cafe",       labelKey: "tipSmall",  fallback: "A coffee" },
@@ -13,31 +13,33 @@ const TIP_META = {
 
 const TipJarView = ({ s, t, fo, tips, onTip, highlight }) => (
   <>
-    <Text style={[styles.sectionLabel, { color: t.textDim, fontSize: 11 + fo }]}>{s.sectionSupport ?? "Support"}</Text>
+    <SectionLabel label={s.sectionSupport ?? "Support"} t={t} fo={fo} />
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.surfaceBorder }, highlight && { backgroundColor: t.langBtnActiveBg, borderColor: t.accentBorder }]}>
       <Text style={[styles.text, { fontSize: 14 + fo, color: t.textMuted }]}>
         {s.supportText ?? "This app is free and has no ads. If it helps you, consider leaving a tip."}
       </Text>
       <View style={styles.row}>
-        {tips.map((p) => (
+        {tips.map((p) => {
+          const meta = TIP_META[p.id];
+          return (
           <TouchableOpacity
             key={p.id}
             style={[styles.tipBtn, { backgroundColor: t.langBtnBg }]}
             onPress={() => onTip(p.id)}
             activeOpacity={0.7}
           >
-            <Ionicons name={TIP_META[p.id].icon} size={26 + fo} color={t.link} />
-            <Text style={[styles.tipLabel, { fontSize: 13 + fo, color: t.textMuted }]}>{s[TIP_META[p.id].labelKey] ?? TIP_META[p.id].fallback}</Text>
+            <Ionicons name={meta.icon} size={26 + fo} color={t.link} />
+            <Text style={[styles.tipLabel, { fontSize: 13 + fo, color: t.textMuted }]}>{s[meta.labelKey] ?? meta.fallback}</Text>
             <Text style={[styles.tipPrice, { fontSize: 15 + fo, color: t.text }]}>{p.displayPrice}</Text>
           </TouchableOpacity>
-        ))}
+          );
+        })}
       </View>
     </View>
   </>
 );
 
-const TipJarAndroid = ({ s, t, fo, highlight }) => {
-  const [dialogEl, showDialog] = useThemedDialog(t, fo);
+const TipJarAndroid = ({ s, t, fo, highlight, showDialog }) => {
   const { connected, products, fetchProducts, requestPurchase, finishTransaction } = useIAP({
     onPurchaseSuccess: async (purchase) => {
       await finishTransaction({ purchase, isConsumable: true });
@@ -60,12 +62,7 @@ const TipJarAndroid = ({ s, t, fo, highlight }) => {
   const handleTip = (sku) =>
     requestPurchase({ request: { google: { skus: [sku] } }, type: "in-app" }).catch(() => {});
 
-  return (
-    <>
-      <TipJarView s={s} t={t} fo={fo} tips={tips} onTip={handleTip} highlight={highlight} />
-      {dialogEl}
-    </>
-  );
+  return <TipJarView s={s} t={t} fo={fo} tips={tips} onTip={handleTip} highlight={highlight} />;
 };
 
 // Layout preview for local development only (no native module, no Play products).
@@ -75,19 +72,13 @@ const DEV_PREVIEW_TIPS = [
   { id: "tip_large", displayPrice: "R$ 19,99" },
 ];
 
-const TipJarDevPreview = (props) => {
-  const [dialogEl, showDialog] = useThemedDialog(props.t, props.fo);
-  return (
-    <>
-      <TipJarView
-        {...props}
-        tips={DEV_PREVIEW_TIPS}
-        onTip={() => showDialog(props.s.tipThanksTitle ?? "Thank you!", props.s.tipThanksMessage ?? "Dev preview: purchases only work in a Play Store build.")}
-      />
-      {dialogEl}
-    </>
-  );
-};
+const TipJarDevPreview = (props) => (
+  <TipJarView
+    {...props}
+    tips={DEV_PREVIEW_TIPS}
+    onTip={() => props.showDialog(props.s.tipThanksTitle ?? "Thank you!", props.s.tipThanksMessage ?? "Dev preview: purchases only work in a Play Store build.")}
+  />
+);
 
 const TipJar = (props) => {
   if (IAP_AVAILABLE) return <TipJarAndroid {...props} />;
@@ -95,7 +86,6 @@ const TipJar = (props) => {
 };
 
 const styles = StyleSheet.create({
-  sectionLabel: { fontSize: 11, fontWeight: "600", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 10 },
   card: { borderRadius: 12, borderWidth: 1.5, padding: 16, gap: 14, marginBottom: 20 },
   text: { fontSize: 14, lineHeight: 21 },
   row: { flexDirection: "row", gap: 10 },

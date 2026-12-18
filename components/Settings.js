@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import Accordion from "./Accordion";
 import TipJar from "./TipJar";
+import SectionLabel from "./SectionLabel";
 import { useThemedDialog } from "./ThemedDialog";
 import { fontOffset } from "../utils/typography";
 
@@ -11,8 +12,8 @@ const APP_VERSION = Constants.expoConfig?.version ?? "—";
 const FEEDBACK_EMAIL = "contato@sergiotoledo.com.br";
 
 const APP_URL = "https://play.google.com/store/apps/details?id=com.seralto.tokipona";
-const TIPS_HIGHLIGHT_MS = 2500;
 const WEB_URL = "https://learn-toki-pona.vercel.app/";
+const TIPS_HIGHLIGHT_MS = 2500;
 
 const LANGUAGES = [
   { key: "english",    label: "English",  flag: "🇺🇸" },
@@ -30,10 +31,6 @@ const FONT_SIZE_OPTIONS = [
   { key: "normal", labelKey: "fontNormal", fallback: "Normal" },
   { key: "large",  labelKey: "fontLarge",  fallback: "Large"  },
 ];
-
-const SectionLabel = ({ label, t, fo = 0 }) => (
-  <Text style={[styles.sectionLabel, { color: t.textDim, fontSize: 11 + fo }]}>{label}</Text>
-);
 
 const Settings = ({
   pageTexts,
@@ -207,7 +204,7 @@ const Settings = ({
 
         {/* Support */}
         <View onLayout={(e) => setTipsLayout(e.nativeEvent.layout)}>
-          <TipJar s={s} t={t} fo={fo} highlight={tipsHighlight} />
+          <TipJar s={s} t={t} fo={fo} highlight={tipsHighlight} showDialog={showDialog} />
         </View>
 
         {/* About */}
@@ -269,7 +266,6 @@ const Settings = ({
 const styles = StyleSheet.create({
   container:   { flex: 1, paddingHorizontal: 20 },
   title:       { fontSize: 26, fontWeight: "bold", marginBottom: 20, marginTop: 8 },
-  sectionLabel:{ fontSize: 11, fontWeight: "600", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: 10 },
   cardRow:     { flexDirection: "row", gap: 10, marginBottom: 20 },
   optCard:     { flex: 1, alignItems: "center", paddingVertical: 14, borderRadius: 12, borderWidth: 1.5, position: "relative" },
   check:       { position: "absolute", top: 7, right: 9 },

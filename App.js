@@ -394,6 +394,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#4e4d68",
   },
+  // Size and background must match the native splash in app.json (expo-splash-screen: imageWidth, backgroundColor).
   splashImage: {
     width: 288,
     height: 288,
